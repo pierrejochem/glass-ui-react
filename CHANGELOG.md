@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- New package description and npm keywords.
+
+### Fixed
+
+- `prefers-reduced-motion` now also stops animations and transitions on
+  pseudo-elements, such as the switch thumb and radio dot.
+
 ## [0.1.2] - 2026-12-13
 
 ### Changed

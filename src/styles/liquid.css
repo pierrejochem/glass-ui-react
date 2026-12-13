@@ -1209,5 +1209,5 @@ body{position:relative}
   .rack .pill + .pill{margin-top:-12px;margin-left:26px}
 }
 @media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition-duration:.01ms!important}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
 }

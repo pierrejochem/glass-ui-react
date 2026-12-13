@@ -12,7 +12,8 @@
   <img alt="glass-ui-react: a tilted rack of three glass mode toggles beside a card with switches, a slider and buttons" src="https://raw.githubusercontent.com/pierrejochem/glass-ui-react/main/media/hero-dark.png">
 </picture>
 
-A React component library built on one material: translucent glass that lights up when it's on.
+A React glassmorphism component library built on one material: translucent glass that lights up
+when it's on. Written in TypeScript, styled with one plain CSS file, no runtime dependencies.
 
 Every surface is see-through and blurs what's behind it. Things you press are raised;
 things you pour text into are recessed. That one rule is what makes 36 components read
@@ -97,8 +98,7 @@ containers, expect popovers inside them to stop frosting.
 
 Native elements wherever one exists: `Switch` and `Checkbox` are real inputs, `Dialog`
 wraps `<dialog>` so focus trapping and Escape are the platform's job. Beyond that:
-roving tab index on `Tabs`, arrow-key navigation in `Select`, `DropdownMenu` and
-`DatePicker`, `aria-sort` on exactly one column of `DataTable`, and a tri-state header
+roving tab index on `Tabs`, arrow-key navigation in `Select` and `DropdownMenu`, `aria-sort` on exactly one column of `DataTable`, and a tri-state header
 checkbox that goes indeterminate when a page is partly selected.
 
 `prefers-reduced-motion` is respected throughout.
