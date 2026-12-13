@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-13
+
+### Changed
+
+- npm keywords widened so the package is easier to find.
+- Now built with tsup 9. The JavaScript and CSS are byte-identical to 0.1.1.
+  The type declarations list type-only exports in a separate `export type`
+  statement; the set of exported names is unchanged.
+
 ## [0.1.1] - 2026-09-27
 
 ### Fixed
@@ -43,6 +52,7 @@ First public release.
 - Stylesheet published separately as `glass-ui-react/styles.css`.
 - ESM and CommonJS builds with bundled TypeScript declarations.
 
-[Unreleased]: https://github.com/pierrejochem/glass-ui-react/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/pierrejochem/glass-ui-react/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/pierrejochem/glass-ui-react/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/pierrejochem/glass-ui-react/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/pierrejochem/glass-ui-react/releases/tag/v0.1.0
