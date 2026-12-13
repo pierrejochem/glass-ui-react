@@ -1,5 +1,17 @@
 # glass-ui-react
 
+[![npm version](https://img.shields.io/npm/v/glass-ui-react)](https://www.npmjs.com/package/glass-ui-react)
+[![CI](https://github.com/pierrejochem/glass-ui-react/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pierrejochem/glass-ui-react/actions/workflows/ci.yml)
+[![npm downloads](https://img.shields.io/npm/dm/glass-ui-react)](https://www.npmjs.com/package/glass-ui-react)
+[![minzipped size](https://img.shields.io/bundlejs/size/glass-ui-react)](https://bundlejs.com/?q=glass-ui-react)
+[![types](https://img.shields.io/npm/types/glass-ui-react)](https://www.npmjs.com/package/glass-ui-react)
+[![license](https://img.shields.io/npm/l/glass-ui-react)](https://github.com/pierrejochem/glass-ui-react/blob/main/LICENSE)
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/pierrejochem/glass-ui-react/main/media/hero-light.png">
+  <img alt="glass-ui-react: a tilted rack of three glass mode toggles beside a card with switches, a slider and buttons" src="https://raw.githubusercontent.com/pierrejochem/glass-ui-react/main/media/hero-dark.png">
+</picture>
+
 A React component library built on one material: translucent glass that lights up when it's on.
 
 Every surface is see-through and blurs what's behind it. Things you press are raised;
@@ -101,6 +113,7 @@ npm run typecheck
 npm run lint
 npm run build     # tsup -> esm + cjs + d.ts
 npm run docs:build # docs/ -> _site/ for GitHub Pages
+npm run media      # re-render the images in media/ (needs Chrome)
 ```
 
 ## Documentation
@@ -136,9 +149,9 @@ git push --follow-tags
 ```
 
 The release workflow re-runs the full gate against that exact commit, checks the tag
-matches `package.json`, and publishes with npm provenance. It needs one secret,
-`NPM_TOKEN` (an automation token), and a `npm-publish` environment if you want a manual
-approval step.
+matches `package.json`, and publishes with npm provenance. There is no npm token: the
+workflow authenticates through npm trusted publishing (OIDC). The publish job runs in the
+`npm-publish` environment and waits there for a manual approval.
 
 `workflow_dispatch` gives you a dry run that packs and validates without publishing.
 
