@@ -1,6 +1,6 @@
 {
   "name": "glass-ui-react",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "author": "Pierre Jochem <pierrejochem@msn.com>",
   "description": "React glassmorphism component library: 36 TypeScript components made of translucent glass that lights up when it's on.",
   "license": "MIT",
