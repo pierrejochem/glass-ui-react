@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- New package description and npm keywords.
+
+### Fixed
+
+- Importing the package from a Next.js server component no longer fails with
+  `createContext is not a function`: the bundles now start with `'use client'`.
+- `DatePicker` moves focus into the calendar when it opens and keeps it on the
+  highlighted day, so arrow keys and Enter work from the keyboard.
+- `Segmented` has a single tab stop and moves the selection with Arrow Left and
+  Right.
+- `prefers-reduced-motion` now also stops animations and transitions on
+  pseudo-elements, such as the switch thumb and radio dot.
+
 ## [0.1.2] - 2026-12-13
 
 ### Changed

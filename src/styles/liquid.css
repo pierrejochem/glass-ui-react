@@ -520,7 +520,9 @@ body{
   opacity:0;visibility:hidden;transform:translateY(-10px) scale(.96);transform-origin:14% 0;
   transition:opacity .28s var(--ease),transform .38s var(--ease),visibility .38s;
 }
-.picker.open .cal{opacity:1;visibility:visible;transform:none}
+/* visibility flips at once on open so a day can take focus; closing still waits for the fade */
+.picker.open .cal{opacity:1;visibility:visible;transform:none;
+  transition:opacity .28s var(--ease),transform .38s var(--ease),visibility 0s}
 
 .cal__head{display:flex;align-items:center;gap:6px;margin-bottom:12px}
 .cal__title{
@@ -1209,5 +1211,5 @@ body{position:relative}
   .rack .pill + .pill{margin-top:-12px;margin-left:26px}
 }
 @media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition-duration:.01ms!important}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
 }

@@ -203,6 +203,41 @@ describe('DatePicker', () => {
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
   });
 
+  it('moves focus to the selected day when it opens', async () => {
+    render(<DatePicker aria-label="Runs from" defaultValue={may} />);
+    await userEvent.click(screen.getByRole('button', { name: /runs from/i }));
+    expect(screen.getByRole('gridcell', { name: /14 May 2026/ })).toHaveFocus();
+  });
+
+  it('moves focus with the arrow keys and picks with Enter', async () => {
+    const onValueChange = vi.fn();
+    render(<DatePicker aria-label="Runs from" defaultValue={may} onValueChange={onValueChange} />);
+    const trigger = screen.getByRole('button', { name: /runs from/i });
+    trigger.focus();
+    await userEvent.keyboard('{ArrowDown}{ArrowRight}{ArrowDown}');
+    expect(screen.getByRole('gridcell', { name: /22 May 2026/ })).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    expect(onValueChange).toHaveBeenCalledWith(new Date(2026, 4, 22));
+    expect(trigger).toHaveFocus();
+  });
+
+  it('keeps focus on the day across a month boundary and PageDown', async () => {
+    render(<DatePicker aria-label="Runs from" defaultValue={new Date(2026, 4, 31)} />);
+    await userEvent.click(screen.getByRole('button', { name: /runs from/i }));
+    await userEvent.keyboard('{ArrowRight}');
+    expect(screen.getByRole('gridcell', { name: /\b1 Jun 2026/ })).toHaveFocus();
+    await userEvent.keyboard('{PageDown}');
+    expect(screen.getByRole('gridcell', { name: /\b1 Jul 2026/ })).toHaveFocus();
+  });
+
+  it('leaves focus on the month button when it is clicked', async () => {
+    render(<DatePicker aria-label="Runs from" defaultValue={may} />);
+    await userEvent.click(screen.getByRole('button', { name: /runs from/i }));
+    const next = screen.getByRole('button', { name: 'Next month' });
+    await userEvent.click(next);
+    expect(next).toHaveFocus();
+  });
+
   it('marks the selected day', async () => {
     render(<DatePicker aria-label="Runs from" defaultValue={may} />);
     await userEvent.click(screen.getByRole('button', { name: /runs from/i }));

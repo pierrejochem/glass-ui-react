@@ -121,3 +121,8 @@ jobs:
             grep -qx "$f" files.txt || { echo "missing $f from the published tarball"; exit 1; }
           done
           echo "tarball contents verified"
+      - name: Assert the bundles are marked as client code
+        run: |
+          for f in dist/index.js dist/index.cjs; do
+            grep -q "^'use client';" "$f" || { echo "$f lost its 'use client' directive"; exit 1; }
+          done

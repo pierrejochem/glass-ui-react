@@ -2,7 +2,7 @@
   "name": "glass-ui-react",
   "version": "0.1.2",
   "author": "Pierre Jochem <pierrejochem@msn.com>",
-  "description": "A React component library built on one material: translucent glass that lights up when it's on.",
+  "description": "React glassmorphism component library: 36 TypeScript components made of translucent glass that lights up when it's on.",
   "license": "MIT",
   "type": "module",
   "sideEffects": [
@@ -78,6 +78,9 @@
     "glass",
     "glass-ui",
     "glassmorphism",
+    "frosted-glass",
+    "backdrop-filter",
+    "dark-mode",
     "design-system",
     "accessible",
     "accessibility",
