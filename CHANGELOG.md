@@ -7,9 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-13
+
 ### Changed
 
 - New package description and npm keywords.
+- The README on npm has badges and a preview image.
+- The JavaScript bundles are built without the extra Rollup tree-shaking pass,
+  which removed `'use client'`. This adds about 0.9 kB gzipped.
 
 ### Fixed
 
@@ -67,7 +72,8 @@ First public release.
 - Stylesheet published separately as `glass-ui-react/styles.css`.
 - ESM and CommonJS builds with bundled TypeScript declarations.
 
-[Unreleased]: https://github.com/pierrejochem/glass-ui-react/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/pierrejochem/glass-ui-react/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/pierrejochem/glass-ui-react/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/pierrejochem/glass-ui-react/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/pierrejochem/glass-ui-react/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/pierrejochem/glass-ui-react/releases/tag/v0.1.0
