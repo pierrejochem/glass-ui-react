@@ -43,6 +43,24 @@ export function DatePicker({
   const root = React.useRef<HTMLDivElement>(null);
   const trigger = React.useRef<HTMLButtonElement>(null);
 
+  const grid = React.useRef<HTMLDivElement>(null);
+  // set by whatever should carry focus into the grid: opening and the keyboard,
+  // but not the month buttons, which keep their own focus
+  const wantsFocus = React.useRef(false);
+
+  React.useEffect(() => {
+    if (!open || !wantsFocus.current) return;
+    wantsFocus.current = false;
+    grid.current?.querySelector<HTMLButtonElement>('.day.cursor')?.focus();
+  }, [open, cursor, view]);
+
+  const openCalendar = () => {
+    wantsFocus.current = true;
+    setCursor(selected);
+    setView(new Date(selected.getFullYear(), selected.getMonth(), 1));
+    setOpen(true);
+  };
+
   const close = React.useCallback(() => setOpen(false), []);
   useDismiss(open, close, [root]);
 
@@ -84,7 +102,7 @@ export function DatePicker({
     if (!open) {
       if (event.key === 'ArrowDown') {
         event.preventDefault();
-        setOpen(true);
+        openCalendar();
       }
       return;
     }
@@ -98,6 +116,7 @@ export function DatePicker({
     const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[event.key];
     if (step) {
       event.preventDefault();
+      wantsFocus.current = true;
       const next = new Date(cursor);
       next.setDate(next.getDate() + step);
       setCursor(next);
@@ -108,6 +127,7 @@ export function DatePicker({
     }
     if (event.key === 'PageUp' || event.key === 'PageDown') {
       event.preventDefault();
+      wantsFocus.current = true;
       shift(event.key === 'PageUp' ? -1 : 1);
       return;
     }
@@ -134,7 +154,7 @@ export function DatePicker({
         className="input as-button"
         aria-haspopup="dialog"
         aria-expanded={open}
-        onClick={() => setOpen(!open)}
+        onClick={() => (open ? setOpen(false) : openCalendar())}
         {...rest}
       >
         <span className="date">{format(selected)}</span>
@@ -157,7 +177,7 @@ export function DatePicker({
             <span key={day}>{day}</span>
           ))}
         </div>
-        <div className="cal__grid" role="grid">
+        <div ref={grid} className="cal__grid" role="grid">
           {days.map((date) => (
             <button
               key={date.toISOString()}

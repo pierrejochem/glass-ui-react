@@ -98,7 +98,8 @@ containers, expect popovers inside them to stop frosting.
 
 Native elements wherever one exists: `Switch` and `Checkbox` are real inputs, `Dialog`
 wraps `<dialog>` so focus trapping and Escape are the platform's job. Beyond that:
-roving tab index on `Tabs`, arrow-key navigation in `Select` and `DropdownMenu`, `aria-sort` on exactly one column of `DataTable`, and a tri-state header
+roving tab index on `Tabs` and `Segmented`, arrow-key navigation in `Select`, `DropdownMenu`
+and `DatePicker`, `aria-sort` on exactly one column of `DataTable`, and a tri-state header
 checkbox that goes indeterminate when a page is partly selected.
 
 `prefers-reduced-motion` is respected throughout.

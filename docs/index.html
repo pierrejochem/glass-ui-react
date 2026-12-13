@@ -518,8 +518,9 @@ body{font-family:"Manrope",ui-sans-serif,system-ui,sans-serif}
           <tr><td>RadioGroup</td><td>Real radios in a <code>role="radiogroup"</code>; arrow keys are the browser's.</td></tr>
           <tr><td>Dialog / AlertDialog</td><td>Wraps <code>&lt;dialog&gt;</code> — focus trapping, inertness and Escape are the platform's job. AlertDialog adds <code>role="alertdialog"</code>.</td></tr>
           <tr><td>Tabs</td><td>Roving tab index; Arrow Left/Right moves selection and focus together.</td></tr>
+          <tr><td>Segmented</td><td>Roving tab index; Arrow Left/Right moves selection and focus together.</td></tr>
           <tr><td>Select / DropdownMenu</td><td>Arrow keys walk the list, Enter picks, Escape closes and restores focus to the trigger.</td></tr>
-          <tr><td>DatePicker</td><td>Once a day has focus, arrows move the highlight by day or week, PageUp/PageDown by month, Enter picks it. <code>aria-live</code> on the month title.</td></tr>
+          <tr><td>DatePicker</td><td>Opening moves focus into the grid. Arrows move by day or week, PageUp/PageDown by month, Enter picks, Escape returns to the trigger. <code>aria-live</code> on the month title.</td></tr>
           <tr><td>DataTable</td><td><code>aria-sort</code> on exactly one column; a tri-state header checkbox that goes indeterminate when a page is partly selected.</td></tr>
           <tr><td>IconButton</td><td><code>aria-label</code> is a required prop — an icon button has no visible text to name it.</td></tr>
           <tr><td>Tooltip</td><td>Pure CSS on hover <em>and</em> focus, wired to the child with <code>aria-describedby</code>.</td></tr>

@@ -145,4 +145,30 @@ describe('Segmented', () => {
     await userEvent.click(screen.getByRole('tab', { name: 'List' }));
     expect(onValueChange).toHaveBeenCalledWith('list');
   });
+
+  it('has one tab stop and moves the selection with the arrow keys', async () => {
+    const onValueChange = vi.fn();
+    render(
+      <Segmented
+        aria-label="Range"
+        options={[
+          { value: 'day', label: 'Day' },
+          { value: 'week', label: 'Week' },
+          { value: 'month', label: 'Month' },
+        ]}
+        onValueChange={onValueChange}
+      />,
+    );
+    const [day, week, month] = screen.getAllByRole('tab');
+    await userEvent.tab();
+    expect(day).toHaveFocus();
+    expect(week).toHaveAttribute('tabindex', '-1');
+    await userEvent.keyboard('{ArrowRight}');
+    expect(week).toHaveFocus();
+    expect(week).toHaveAttribute('aria-selected', 'true');
+    expect(onValueChange).toHaveBeenLastCalledWith('week');
+    await userEvent.keyboard('{ArrowLeft}{ArrowLeft}');
+    expect(month).toHaveFocus();
+    expect(month).toHaveAttribute('aria-selected', 'true');
+  });
 });

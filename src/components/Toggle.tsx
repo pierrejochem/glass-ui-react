@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { accentStyle, cx, useControllableState, type Accent } from '../lib/utils';
+import { accentStyle, cx, useControllableState, type Accent, nextIndex } from '../lib/utils';
 
 export interface ToggleProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onChange'> {
   pressed?: boolean;
@@ -140,14 +140,28 @@ export function Segmented({
     return () => window.removeEventListener('resize', move);
   }, [move]);
 
+  const current = options.findIndex((o) => o.value === selected);
+
+  const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const delta = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    if (!delta) return;
+    event.preventDefault();
+    const index = nextIndex(current, delta, options.length);
+    const next = options[index];
+    if (!next) return;
+    setSelected(next.value);
+    wrap.current?.querySelectorAll<HTMLButtonElement>('button')[index]?.focus();
+  };
+
   return (
-    <div ref={wrap} className={cx('seg', className)} role="tablist" {...rest}>
+    <div ref={wrap} className={cx('seg', className)} role="tablist" onKeyDown={onKeyDown} {...rest}>
       <span ref={thumb} className="thumb" aria-hidden="true" />
-      {options.map((option) => (
+      {options.map((option, index) => (
         <button
           key={option.value}
           type="button"
           role="tab"
+          tabIndex={index === Math.max(0, current) ? 0 : -1}
           aria-selected={selected === option.value}
           onClick={() => setSelected(option.value)}
         >
